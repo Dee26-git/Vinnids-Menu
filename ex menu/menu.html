@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>À La Carte Menu | Vinnid Innovations</title>
+  <title>Mains Menu | Vinnid Innovations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -39,7 +39,6 @@
       color: var(--text-main);
       line-height: 1.6;
       background-color: var(--dark-bg);
-      /* Crystal-clear food photography with soft edge framing */
       background-image:
         radial-gradient(circle at center, rgba(15, 23, 42, 0.04) 0%, rgba(15, 23, 42, 0.28) 100%),
         url("pic3.jpg");
@@ -69,7 +68,6 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
-    /* Inner double-line luxury frame */
     .menu-header::after {
       content: "";
       position: absolute;
@@ -163,17 +161,6 @@
       margin-top: 0;
     }
 
-    .course-kicker {
-      display: block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--pink-soft);
-      margin-bottom: 0.25rem;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
-    }
-
     .course-title {
       font-family: var(--font-display);
       font-size: clamp(1.75rem, 3.5vw, 2.25rem);
@@ -247,6 +234,38 @@
       border-radius: 999px;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
       white-space: nowrap;
+    }
+
+    /* Included Sides Note for Mains */
+    .sides-note {
+      position: relative;
+      z-index: 1;
+      margin: 1.5rem auto 0.25rem;
+      padding: 1.15rem 1.35rem;
+      max-width: 36rem;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+    }
+
+    .sides-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--pink-soft);
+      margin-bottom: 0.45rem;
+    }
+
+    .sides-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--text-main);
     }
 
     /* Curated Specialty Cards */
@@ -358,6 +377,9 @@
 
       .menu-item {
         padding: 0.7rem 0.45rem;
+        justify-content: space-between;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+        border-radius: 0;
       }
 
       .item-name {
@@ -367,12 +389,6 @@
 
       .item-leader {
         display: none;
-      }
-
-      .menu-item {
-        justify-content: space-between;
-        border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
-        border-radius: 0;
       }
     }
   </style>
@@ -392,7 +408,6 @@
 
     <main class="menu-card">
       <div class="course-header">
-        <span class="course-kicker">Course I</span>
         <h2 class="course-title">Signature Grill &amp; Mains</h2>
         <span class="course-pill">Prepared Fresh to Order</span>
       </div>
@@ -438,14 +453,39 @@
           <span class="item-price">K220</span>
         </li>
         <li class="menu-item">
-          <span class="item-name">Chicken / Beef Burgers</span>
+          <span class="item-name">Beef Burger</span>
           <span class="item-leader" aria-hidden="true"></span>
           <span class="item-price">K140</span>
         </li>
+        <li class="menu-item">
+          <span class="item-name">Chicken Burger</span>
+          <span class="item-leader" aria-hidden="true"></span>
+          <span class="item-price">K140</span>
+        </li>
+        <li class="menu-item">
+          <span class="item-name">Vegetable Burger</span>
+          <span class="item-leader" aria-hidden="true"></span>
+          <span class="item-price">K140</span>
+        </li>
+        <li class="menu-item">
+          <span class="item-name">Chef Platters</span>
+          <span class="item-leader" aria-hidden="true"></span>
+          <span class="item-price">K600</span>
+        </li>
       </ul>
 
+      <aside class="sides-note" aria-label="Included Sides for Mains">
+        <p class="sides-kicker">Served With Your Choice Of</p>
+        <ul class="sides-list">
+          <li>Mashed Potato &amp; Roasted Vegetables</li>
+          <li>Roasted Potato &amp; Mixed Vegetables</li>
+          <li>Mushroom Sauce &amp; Rice</li>
+          <li>Chips &amp; Salad</li>
+        </ul>
+      </aside>
+
+      <!-- Light Meals -->
       <div class="course-header">
-        <span class="course-kicker">Course II</span>
         <h2 class="course-title">Light Meals &amp; Bites</h2>
         <span class="course-pill">We Got You Covered</span>
       </div>
@@ -472,6 +512,24 @@
         </li>
       </ul>
 
+      <!-- Desserts -->
+      <div class="course-header">
+        <h2 class="course-title">Desserts</h2>
+        <span class="course-pill">Sweet Finish</span>
+      </div>
+      <ul class="menu-list">
+        <li class="menu-item">
+          <span class="item-name">Cake Slices</span>
+          <span class="item-leader" aria-hidden="true"></span>
+          <span class="item-price">TBA</span>
+        </li>
+        <li class="menu-item">
+          <span class="item-name">Cupcakes</span>
+          <span class="item-leader" aria-hidden="true"></span>
+          <span class="item-price">TBA</span>
+        </li>
+      </ul>
+
       <div class="cta-grid">
         <div class="cta-box">
           <span class="cta-tag">For Young Guests</span>
@@ -479,14 +537,14 @@
           <a href="../ex%20menu/kids%20menu.html" class="btn btn-pink">Kids Menu</a>
         </div>
         <div class="cta-box">
-          <span class="cta-tag">Chef's Selection</span>
-          <h2>Check Out Our Specials!</h2>
-          <a href="../ex%20menu/specials.html" class="btn btn-pink">Specials</a>
+          <span class="cta-tag">Holiday Edition</span>
+          <h2>Check Out Our Christmas Specials!</h2>
+          <a href="../ex%20menu/specials.html" class="btn btn-pink">Christmas Specials</a>
         </div>
       </div>
 
       <nav class="page-nav" aria-label="Menu pagination">
-        <a href="../index.html" class="btn btn-blue">Back Home</a>
+        <a href="../index.html.html" class="btn btn-blue">Back Home</a>
         <a href="../refreshments/menu%202.html" class="btn btn-blue">Next Page</a>
       </nav>
     </main>
