@@ -118,15 +118,7 @@
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.35);
       box-shadow: 0 26px 60px rgba(24, 18, 14, 0.24);
-      background:
-        radial-gradient(circle at 50% 45%, rgba(16, 12, 9, 0.18) 0%, rgba(16, 12, 9, 0.56) 100%),
-        linear-gradient(
-          180deg,
-          rgba(16, 12, 9, 0.26) 0%,
-          rgba(16, 12, 9, 0.38) 52%,
-          rgba(16, 12, 9, 0.62) 100%
-        ),
-        url("../vinnid's/pic.jpg") center / cover no-repeat;
+      background-color: #16120f;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -134,20 +126,37 @@
       text-align: center;
     }
 
-    .hero-copy::before {
-      content: "";
+    .hero-bg-img {
       position: absolute;
       inset: 0;
-      background: inherit;
-      filter: contrast(1.08) saturate(1.14) brightness(1.04);
-      transform: scale(1.02);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: contrast(1.06) saturate(1.1) brightness(1.02);
       z-index: 0;
       pointer-events: none;
     }
 
-    .hero-copy > * {
-      position: relative;
+    /* Light edge scrim so the center of the photo stays clear and vivid */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(16, 12, 9, 0.06) 0%, rgba(16, 12, 9, 0.42) 100%),
+        linear-gradient(
+          180deg,
+          rgba(16, 12, 9, 0.14) 0%,
+          rgba(16, 12, 9, 0.18) 52%,
+          rgba(16, 12, 9, 0.48) 100%
+        );
       z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-copy > :not(.hero-bg-img):not(.hero-scrim) {
+      position: relative;
+      z-index: 2;
     }
 
     .hero-eyebrow {
@@ -157,10 +166,10 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #fff6ee;
-      background: rgba(24, 18, 14, 0.55);
+      background: rgba(24, 18, 14, 0.62);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 238, 224, 0.32);
+      border: 1px solid rgba(255, 238, 224, 0.35);
       padding: 0.38rem 0.95rem;
       border-radius: 999px;
       margin-bottom: 1rem;
@@ -173,16 +182,16 @@
       letter-spacing: -0.02em;
       line-height: 1.12;
       color: #ffffff;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.62);
+      text-shadow: 0 4px 26px rgba(0, 0, 0, 0.78);
       margin-bottom: 1.15rem;
       max-width: 44rem;
     }
 
     .hero p {
-      color: rgba(255, 250, 244, 0.95);
+      color: rgba(255, 250, 244, 0.98);
       font-size: 1.08rem;
       font-weight: 500;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
       max-width: 37rem;
       margin: 0 auto 2rem;
     }
@@ -196,15 +205,15 @@
       padding: 0.85rem 1.8rem;
       border-radius: 0.6rem;
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
       transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-primary:hover {
       background-color: var(--accent-terracotta-dark);
       transform: translateY(-2px);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.52);
     }
 
     /* Indoor & Outdoor Catering Section */
@@ -383,6 +392,18 @@
     <section class="hero">
       <div class="container-box">
         <div class="hero-copy">
+          <img
+            src="./pic.jpg"
+            alt="Outdoor marquee reception with fairy lights and floral dining tables"
+            class="hero-bg-img"
+            data-paths='["./pic.jpg","../vinnid\x27s/pic.jpg","./events/pic.jpg","../pic.jpg"]'
+            onerror="
+              const paths = JSON.parse(this.dataset.paths || '[]');
+              const i = Number(this.dataset.pathIdx || 0) + 1;
+              if (i < paths.length) { this.dataset.pathIdx = i; this.src = paths[i]; }
+            "
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
           <p class="hero-eyebrow">Culinary &amp; Event Management</p>
           <h1>Exceptional Food. Seamless Events. Anywhere.</h1>
           <p>
@@ -452,7 +473,7 @@
     <div class="container-box footer-inner">
       <div class="footer-brand">Vinnid Innovations</div>
       <div>&copy; 2026 Vinnid Innovations. All rights reserved.</div>
-      <a href="../index.html.html" class="feedback-btn">Leave Feedback</a>
+      <a href="../index.html" class="feedback-btn">Leave Feedback</a>
     </div>
   </footer>
 
