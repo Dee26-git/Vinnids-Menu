@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Christmas Specials - Vinnid Innovations</title>
+    <title>Christmas Menu 2026 - Vinnid Innovations</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -211,10 +211,14 @@
             padding: 0.65rem 1rem;
             border-radius: 12px;
             font-size: clamp(1.4rem, 3.5vw, 1.85rem);
-            margin: 0 auto 1rem;
+            margin: 1.85rem auto 1rem;
             max-width: 580px;
             letter-spacing: 0.08em;
             text-transform: uppercase;
+        }
+
+        .section-heading:first-of-type {
+            margin-top: 0;
         }
 
         dl {
@@ -280,6 +284,35 @@
             color: var(--text-muted);
             text-align: center;
             margin-top: 0.1rem;
+        }
+
+        .sides-box {
+            margin: 1.5rem auto 0;
+            max-width: 580px;
+            padding: 1.15rem 1.35rem;
+            border-radius: 14px;
+            background: rgba(20, 83, 45, 0.28);
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            text-align: center;
+        }
+
+        .sides-kicker {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold-soft);
+            margin-bottom: 0.55rem;
+        }
+
+        .sides-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: var(--text-light);
         }
 
         /* Grove of little trees along the bottom of the card */
@@ -388,13 +421,13 @@
     <div class="menu-container">
         <p class="holiday-kicker">
             <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
-            <span>A Festive Celebration &bull; 2026</span>
+            <span>Season&rsquo;s Greetings &bull; 2026</span>
             <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
         </p>
 
         <h1 class="main-title">
             <svg class="mini-tree mini-tree--lg" aria-hidden="true"><use href="#xmas-tree"/></svg>
-            <span>Christmas Specials</span>
+            <span>Christmas Menu</span>
             <svg class="mini-tree mini-tree--lg" aria-hidden="true"><use href="#xmas-tree"/></svg>
         </h1>
 
@@ -406,11 +439,11 @@
             <span class="rail"></span>
         </div>
 
-        <p class="notice-banner">Merry Christmas from Vinnid Innovations &bull; Main Courses</p>
+        <p class="notice-banner">Merry Christmas from Vinnid Innovations</p>
 
         <h2 class="section-heading">
             <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
-            <span>Main Courses</span>
+            <span>Main Course</span>
         </h2>
 
         <dl>
@@ -425,49 +458,25 @@
             <dt>
                 <span class="dish-title">
                     <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
-                    <span>Glazed Gammon</span>
-                </span>
-                <span class="price-tag">K250</span>
-                <p>Festive roasted gammon finished with a rich, sweet-and-savory glaze.</p>
-            </dt>
-            <dt>
-                <span class="dish-title">
-                    <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
-                    <span>Stuffed Chicken Roulade</span>
-                </span>
-                <span class="price-tag">K250</span>
-                <p>Rolled chicken breast filled with seasoned stuffing and roasted until juicy.</p>
-            </dt>
-            <dt>
-                <span class="dish-title">
-                    <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
-                    <span>Bife-&agrave;-Cavalo Rump Steak, Topped with Fried Egg</span>
+                    <span>Chicken Roulade</span>
                 </span>
                 <span class="price-tag">K300</span>
-                <p>Seared rump steak crowned with a golden fried egg.</p>
+                <p>Rolled chicken breast filled with festive seasoning and roasted until juicy.</p>
             </dt>
             <dt>
                 <span class="dish-title">
                     <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
-                    <span>Spare Rib</span>
+                    <span>Bife-&agrave;-Cavalo</span>
                 </span>
                 <span class="price-tag">K300</span>
-                <p>Slow-cooked tender pork ribs basted for a smoky, caramelized finish.</p>
-            </dt>
-            <dt>
-                <span class="dish-title">
-                    <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
-                    <span>Grilled Quails</span>
-                </span>
-                <span class="price-tag">K250</span>
-                <p>Flame-grilled whole quails seasoned with festive herbs and spices.</p>
+                <p>Seared holiday steak prepared to order in classic house style.</p>
             </dt>
             <dt>
                 <span class="dish-title">
                     <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
                     <span>Whole Christmas Stuffed Chicken</span>
                 </span>
-                <span class="price-tag">K600</span>
+                <span class="price-tag">K500</span>
                 <p>Centerpiece whole roasted chicken filled with holiday stuffing for sharing.</p>
             </dt>
             <dt>
@@ -475,8 +484,124 @@
                     <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
                     <span>Beef Cordon Bleu</span>
                 </span>
+                <span class="price-tag">K300</span>
+                <p>Breaded beef cutlet rolled around savory filling and crisped golden.</p>
+            </dt>
+            <dt>
+                <span class="dish-title">
+                    <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+                    <span>Cheese-Grilled Fish</span>
+                </span>
+                <span class="price-tag">K250</span>
+                <p>Grilled fish topped with melted cheese for a rich seasonal finish.</p>
+            </dt>
+            <dt>
+                <span class="dish-title">
+                    <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+                    <span>T-Bone Steak</span>
+                </span>
+                <span class="price-tag">K250</span>
+                <p>Flame-grilled T-bone cut seasoned for festive dining.</p>
+            </dt>
+            <dt>
+                <span class="dish-title">
+                    <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+                    <span>Chicken Schnitzel</span>
+                </span>
+                <span class="price-tag">K220</span>
+                <p>Crisp golden breaded chicken cutlet served hot from the kitchen.</p>
+            </dt>
+            <dt>
+                <span class="dish-title">
+                    <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+                    <span>Chicken Wrap</span>
+                </span>
+                <span class="price-tag">K150</span>
+                <p>Seasoned chicken and fresh fillings rolled in a soft tortilla.</p>
+            </dt>
+            <dt>
+                <span class="dish-title">
+                    <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+                    <span>Fried Fish</span>
+                </span>
+                <span class="price-tag">K220</span>
+                <p>Crispy golden fried fish prepared fresh to order.</p>
+            </dt>
+            <dt>
+                <span class="dish-title">
+                    <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+                    <span>Spare Ribs</span>
+                </span>
+                <span class="price-tag">K300</span>
+                <p>Tender slow-cooked spare ribs glazed for a rich holiday bite.</p>
+            </dt>
+        </dl>
+
+        <aside class="sides-box" aria-label="Included Sides">
+            <p class="sides-kicker">Served With Your Choice Of</p>
+            <ul class="sides-list">
+                <li>Mashed Potatoes</li>
+                <li>Roasted Potatoes</li>
+                <li>Chips (French Fries)</li>
+                <li>Mixed Vegetables</li>
+                <li>Rice</li>
+                <li>Salads</li>
+            </ul>
+        </aside>
+
+        <h2 class="section-heading">
+            <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+            <span>Our Christmas Special</span>
+        </h2>
+
+        <dl>
+            <dt>
+                <span class="dish-title">
+                    <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+                    <span>Christmas Platter</span>
+                </span>
+                <span class="price-tag">K700</span>
+                <p>Generous festive sharing platter crafted for holiday tables.</p>
+            </dt>
+        </dl>
+
+        <h2 class="section-heading">
+            <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+            <span>For Kids</span>
+        </h2>
+
+        <dl>
+            <dt>
+                <span class="dish-title">
+                    <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+                    <span>Chicken Nuggets</span>
+                </span>
+                <span class="price-tag">K150</span>
+                <p>Bite-sized crispy chicken pieces made for young guests.</p>
+            </dt>
+            <dt>
+                <span class="dish-title">
+                    <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+                    <span>Chicken Lollipops</span>
+                </span>
+                <span class="price-tag">K150</span>
+                <p>Fun, tender drumette lollipops seasoned lightly for kids.</p>
+            </dt>
+            <dt>
+                <span class="dish-title">
+                    <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+                    <span>Special Hungarian</span>
+                </span>
+                <span class="price-tag">K150</span>
+                <p>Kid-friendly Hungarian sausage serving grilled to order.</p>
+            </dt>
+            <dt>
+                <span class="dish-title">
+                    <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+                    <span>Pizza (Small)</span>
+                </span>
                 <span class="price-tag">K200</span>
-                <p>Breaded beef cutlet rolled around savory filling and crisped to order.</p>
+                <p>Personal-sized baked pizza with melted cheese.</p>
             </dt>
         </dl>
 
@@ -491,9 +616,13 @@
         </div>
 
         <div class="btn-group">
-            <a href="../ex menu/menu.html" class="back-btn">
+            <a href="../index.html" class="back-btn">
                 <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
-                <span>Back to Menu</span>
+                <span>Back Home</span>
+            </a>
+            <a href="../refreshments/menu%202.html" class="back-btn">
+                <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+                <span>Refreshments</span>
             </a>
         </div>
     </div>

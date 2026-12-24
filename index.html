@@ -19,6 +19,9 @@
       --border-sand: #e8e3da;
       --accent-terracotta: #c05a3c;
       --accent-terracotta-dark: #a3482d;
+      --accent-crimson: #b91c1c;
+      --accent-pine: #15803d;
+      --accent-gold: #eab308;
       --text-primary: #242423;
       --text-secondary: #5c5b57;
       --font-serif: 'Lora', Georgia, serif;
@@ -36,6 +39,61 @@
       line-height: 1.6;
       overflow-x: hidden;
       min-height: 100vh;
+      padding-top: 26px;
+    }
+
+    /* Top String of Christmas Fairy Lights */
+    .fairy-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 28px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 0.5rem;
+      background: linear-gradient(180deg, rgba(20, 83, 45, 0.92), rgba(20, 83, 45, 0.72));
+      border-bottom: 1px solid rgba(234, 179, 8, 0.45);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .bulb {
+      position: relative;
+      width: 9px;
+      height: 14px;
+      border-radius: 50%;
+      margin-top: 8px;
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 2px;
+      width: 5px;
+      height: 4px;
+      background: #1f2937;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 10px #ef4444; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #facc15; box-shadow: 0 0 10px #facc15; animation-delay: 0.45s; }
+    .bulb:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 0.9s; }
+    .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 1.35s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    .mini-tree {
+      width: 16px;
+      height: 20px;
+      flex-shrink: 0;
+      vertical-align: middle;
     }
 
     .container-box {
@@ -47,13 +105,20 @@
       padding-right: 1.5rem;
     }
 
-    /* Sticky Top Header */
+    /* Sticky Top Header with Candy-Cane Holiday Trim */
     header {
       position: sticky;
-      top: 0;
+      top: 26px;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.95);
-      border-bottom: 1px solid var(--border-sand);
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 3px solid transparent;
+      border-image: repeating-linear-gradient(
+        -45deg,
+        var(--accent-crimson) 0 10px,
+        #ffffff 10px 20px,
+        var(--accent-pine) 20px 30px,
+        #ffffff 30px 40px
+      ) 1;
     }
 
     .header-inner {
@@ -79,15 +144,21 @@
       width: 2rem;
       height: 2rem;
       border-radius: 0.5rem;
-      background: rgba(192, 90, 60, 0.1);
-      border: 1px solid rgba(192, 90, 60, 0.3);
-      color: var(--accent-terracotta);
+      background: rgba(185, 28, 28, 0.1);
+      border: 1px solid rgba(185, 28, 28, 0.35);
+      color: var(--accent-crimson);
       font-family: var(--font-serif);
       font-weight: 600;
       font-size: 1rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
     }
 
     .nav-link {
@@ -100,6 +171,25 @@
 
     .nav-link:hover {
       color: var(--text-primary);
+    }
+
+    .nav-holiday {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-crimson), #7f1d1d);
+      border: 1px solid rgba(234, 179, 8, 0.65);
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-holiday:hover {
+      transform: translateY(-1px);
     }
 
     /* Hero Section */
@@ -116,7 +206,7 @@
       padding: 4.25rem 2.25rem;
       border-radius: 1.5rem;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 2px solid rgba(234, 179, 8, 0.55);
       box-shadow: 0 26px 60px rgba(24, 18, 14, 0.24);
       background-color: #16120f;
       display: flex;
@@ -154,22 +244,42 @@
       pointer-events: none;
     }
 
-    .hero-copy > :not(.hero-bg-img):not(.hero-scrim) {
-      position: relative;
+    /* Subtle corner holiday garlands inside hero */
+    .hero-garland {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--accent-pine) 0 18px,
+        var(--accent-crimson) 18px 26px,
+        var(--accent-gold) 26px 32px
+      );
+      opacity: 0.9;
       z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-copy > :not(.hero-bg-img):not(.hero-scrim):not(.hero-garland) {
+      position: relative;
+      z-index: 3;
     }
 
     .hero-eyebrow {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #fff6ee;
-      background: rgba(24, 18, 14, 0.62);
+      color: #fef08a;
+      background: rgba(20, 83, 45, 0.72);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 238, 224, 0.35);
+      border: 1px solid rgba(250, 204, 21, 0.55);
       padding: 0.38rem 0.95rem;
       border-radius: 999px;
       margin-bottom: 1rem;
@@ -197,21 +307,23 @@
     }
 
     .btn-primary {
-      display: inline-block;
-      background-color: var(--accent-terracotta);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, var(--accent-crimson), #881337);
       color: #ffffff;
       font-weight: 600;
       font-size: 0.94rem;
-      padding: 0.85rem 1.8rem;
+      padding: 0.85rem 1.85rem;
       border-radius: 0.6rem;
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      border: 1px solid rgba(250, 204, 21, 0.65);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
       transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-terracotta-dark);
+      background: linear-gradient(135deg, #dc2626, var(--accent-crimson));
       transform: translateY(-2px);
       box-shadow: 0 16px 34px rgba(0, 0, 0, 0.52);
     }
@@ -225,11 +337,14 @@
     }
 
     .section-heading {
-      max-width: 36rem;
+      max-width: 38rem;
       margin-bottom: 3rem;
     }
 
     .section-heading h2 {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       font-family: var(--font-serif);
       font-size: clamp(1.65rem, 3vw, 2.15rem);
       font-weight: 600;
@@ -250,13 +365,25 @@
     }
 
     .pillar-card {
+      position: relative;
       background-color: var(--bg-card);
       border: 1px solid var(--border-sand);
+      border-top: 4px solid var(--accent-pine);
       border-radius: 0.75rem;
       padding: 1.75rem;
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
+    }
+
+    .pillar-card::after {
+      content: "❄";
+      position: absolute;
+      top: 0.85rem;
+      right: 1rem;
+      color: var(--accent-crimson);
+      font-size: 1rem;
+      opacity: 0.75;
     }
 
     .pillar-header {
@@ -306,7 +433,14 @@
     /* Footer */
     footer {
       background-color: var(--bg-sand);
-      border-top: 1px solid var(--border-sand);
+      border-top: 3px solid transparent;
+      border-image: repeating-linear-gradient(
+        -45deg,
+        var(--accent-pine) 0 10px,
+        #ffffff 10px 20px,
+        var(--accent-crimson) 20px 30px,
+        #ffffff 30px 40px
+      ) 1;
       padding: 2rem 0;
       color: var(--text-secondary);
       font-size: 0.8rem;
@@ -321,6 +455,9 @@
     }
 
     .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
       font-family: var(--font-serif);
       font-size: 0.95rem;
       font-weight: 600;
@@ -330,7 +467,7 @@
     .back-btn, .feedback-btn {
       display: inline-block;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(185, 28, 28, 0.35);
       color: #050000;
       padding: 0.8rem 2rem;
       font-size: 1rem;
@@ -344,11 +481,11 @@
     }
 
     .back-btn:hover, .feedback-btn:hover {
-      background-color: var(--accent-terracotta);
-      border-color: var(--accent-terracotta);
+      background-color: var(--accent-crimson);
+      border-color: var(--accent-crimson);
       color: #ffffff;
       transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(192, 90, 60, 0.35);
+      box-shadow: 0 5px 15px rgba(185, 28, 28, 0.35);
     }
 
     @media (max-width: 768px) {
@@ -369,6 +506,26 @@
 </head>
 <body>
 
+  <!-- Reusable Christmas tree SVG symbol -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="xmas-tree" viewBox="0 0 24 30">
+      <polygon points="12,1 13.4,4.2 16.8,4.6 14.2,6.9 14.9,10.2 12,8.5 9.1,10.2 9.8,6.9 7.2,4.6 10.6,4.2" fill="#facc15"/>
+      <polygon points="12,7 4,17 20,17" fill="#16a34a"/>
+      <polygon points="12,12 2.5,24 21.5,24" fill="#15803d"/>
+      <circle cx="9" cy="15" r="1.2" fill="#ef4444"/>
+      <circle cx="15" cy="16" r="1.2" fill="#facc15"/>
+      <circle cx="7.5" cy="21.5" r="1.2" fill="#38bdf8"/>
+      <rect x="10" y="24" width="4" height="5" rx="0.8" fill="#78350f"/>
+    </symbol>
+  </svg>
+
+  <!-- Twinkling Christmas Lights -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
   <!-- =========================================================
        1. HEADER & NAVIGATION
   ========================================================== -->
@@ -378,7 +535,11 @@
         <span class="brand-badge">V</span>
         <span>Vinnid Innovations</span>
       </a>
-      <nav aria-label="Main Navigation">
+      <nav aria-label="Main Navigation" class="nav-group">
+        <a href="./ex%20menu/Christams%20Specials.html" class="nav-holiday">
+          <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+          <span>Christmas Menu</span>
+        </a>
         <a href="about us/about us.html" class="nav-link">About Us</a>
       </nav>
     </div>
@@ -392,6 +553,7 @@
     <section class="hero">
       <div class="container-box">
         <div class="hero-copy">
+          <div class="hero-garland" aria-hidden="true"></div>
           <img
             src="./pic.jpg"
             alt="Outdoor marquee reception with fairy lights and floral dining tables"
@@ -404,12 +566,18 @@
             "
           />
           <div class="hero-scrim" aria-hidden="true"></div>
-          <p class="hero-eyebrow">Culinary &amp; Event Management</p>
+          <p class="hero-eyebrow">
+            <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+            <span>Season&rsquo;s Greetings &bull; Culinary &amp; Event Management</span>
+          </p>
           <h1>Exceptional Food. Seamless Events. Anywhere.</h1>
           <p>
-            Thoughtful event coordination and fresh catering tailored for indoor dining rooms, outdoor celebrations, and memorable gatherings.
+            Thoughtful event coordination and fresh festive catering tailored for indoor dining rooms, outdoor celebrations, and memorable holiday gatherings.
           </p>
-          <a href="ex menu/menu.html" class="btn-primary">Explore Menu</a>
+          <a href="./ex%20menu/Christams%20Specials.html" class="btn-primary">
+            <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+            <span>Explore Christmas Menu</span>
+          </a>
         </div>
       </div>
     </section>
@@ -420,8 +588,11 @@
     <section class="pillars-section" id="services">
       <div class="container-box">
         <div class="section-heading">
-          <h2>Indoor &amp; Outdoor Catering</h2>
-          <p>Flexible setups and attentive service designed for both formal indoor spaces and open-air occasions.</p>
+          <h2>
+            <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+            <span>Indoor &amp; Outdoor Catering</span>
+          </h2>
+          <p>Flexible setups and attentive holiday service designed for both formal indoor spaces and open-air occasions.</p>
         </div>
 
         <div class="pillars-grid">
@@ -471,9 +642,12 @@
   ========================================================== -->
   <footer>
     <div class="container-box footer-inner">
-      <div class="footer-brand">Vinnid Innovations</div>
+      <div class="footer-brand">
+        <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+        <span>Vinnid Innovations &bull; Merry Christmas</span>
+      </div>
       <div>&copy; 2026 Vinnid Innovations. All rights reserved.</div>
-      <a href="../index.html" class="feedback-btn">Leave Feedback</a>
+      <a href="../Vinnids-Menu/index.html" class="feedback-btn">Leave Feedback</a>
     </div>
   </footer>
 
