@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vinnid Innovations | Culinary &amp; Event Management</title>
+  <title>Vinnid Innovations | Happy New Year 2027</title>
 
   <style>
     *, *::before, *::after {
@@ -14,16 +14,17 @@
 
     :root {
       --bg-white: #ffffff;
-      --bg-sand: #f9f7f3;
+      --bg-sand: #f6f5f2;
       --bg-card: #ffffff;
-      --border-sand: #e8e3da;
-      --accent-terracotta: #c05a3c;
-      --accent-terracotta-dark: #a3482d;
-      --accent-crimson: #b91c1c;
-      --accent-pine: #15803d;
-      --accent-gold: #eab308;
-      --text-primary: #242423;
-      --text-secondary: #5c5b57;
+      --border-sand: #e5dfd3;
+      --accent-midnight: #0f172a;
+      --accent-navy: #1e293b;
+      --accent-gold: #d4af37;
+      --accent-gold-dark: #b38f24;
+      --accent-champagne: #fef08a;
+      --accent-silver: #cbd5e1;
+      --text-primary: #1a1b1f;
+      --text-secondary: #565863;
       --font-serif: 'Lora', Georgia, serif;
       --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
     }
@@ -42,7 +43,7 @@
       padding-top: 26px;
     }
 
-    /* Top String of Christmas Fairy Lights */
+    /* Top String of New Year Champagne Fairy Lights */
     .fairy-lights {
       position: fixed;
       top: 0;
@@ -53,8 +54,8 @@
       justify-content: space-around;
       align-items: flex-start;
       padding: 0 0.5rem;
-      background: linear-gradient(180deg, rgba(20, 83, 45, 0.92), rgba(20, 83, 45, 0.72));
-      border-bottom: 1px solid rgba(234, 179, 8, 0.45);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.85));
+      border-bottom: 1px solid rgba(212, 175, 55, 0.55);
       z-index: 60;
       pointer-events: none;
     }
@@ -75,23 +76,23 @@
       left: 2px;
       width: 5px;
       height: 4px;
-      background: #1f2937;
+      background: #090d16;
       border-radius: 2px;
     }
 
-    .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 10px #ef4444; animation-delay: 0s; }
-    .bulb:nth-child(4n+2) { background: #facc15; box-shadow: 0 0 10px #facc15; animation-delay: 0.45s; }
-    .bulb:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 0.9s; }
-    .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 1.35s; }
+    .bulb:nth-child(4n+1) { background: #facc15; box-shadow: 0 0 10px #facc15; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #fef9c3; box-shadow: 0 0 10px #fef9c3; animation-delay: 0.45s; }
+    .bulb:nth-child(4n+3) { background: #e2e8f0; box-shadow: 0 0 10px #e2e8f0; animation-delay: 0.9s; }
+    .bulb:nth-child(4n+4) { background: #d4af37; box-shadow: 0 0 10px #d4af37; animation-delay: 1.35s; }
 
     @keyframes twinkle {
-      0% { opacity: 0.45; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1.1); }
+      0% { opacity: 0.4; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.12); }
     }
 
-    .mini-tree {
+    .mini-sparkle {
       width: 16px;
-      height: 20px;
+      height: 16px;
       flex-shrink: 0;
       vertical-align: middle;
     }
@@ -105,7 +106,7 @@
       padding-right: 1.5rem;
     }
 
-    /* Sticky Top Header with Candy-Cane Holiday Trim */
+    /* Sticky Top Header with Gold & Midnight Trim */
     header {
       position: sticky;
       top: 26px;
@@ -114,10 +115,9 @@
       border-bottom: 3px solid transparent;
       border-image: repeating-linear-gradient(
         -45deg,
-        var(--accent-crimson) 0 10px,
-        #ffffff 10px 20px,
-        var(--accent-pine) 20px 30px,
-        #ffffff 30px 40px
+        var(--accent-midnight) 0 12px,
+        var(--accent-gold) 12px 22px,
+        #f8fafc 22px 30px
       ) 1;
     }
 
@@ -144,9 +144,9 @@
       width: 2rem;
       height: 2rem;
       border-radius: 0.5rem;
-      background: rgba(185, 28, 28, 0.1);
-      border: 1px solid rgba(185, 28, 28, 0.35);
-      color: var(--accent-crimson);
+      background: rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      color: var(--accent-midnight);
       font-family: var(--font-serif);
       font-weight: 600;
       font-size: 1rem;
@@ -170,26 +170,27 @@
     }
 
     .nav-link:hover {
-      color: var(--text-primary);
+      color: var(--accent-midnight);
     }
 
     .nav-holiday {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      color: #ffffff;
-      background: linear-gradient(135deg, var(--accent-crimson), #7f1d1d);
-      border: 1px solid rgba(234, 179, 8, 0.65);
-      padding: 0.38rem 0.85rem;
+      gap: 0.4rem;
+      color: var(--accent-champagne);
+      background: linear-gradient(135deg, var(--accent-midnight), var(--accent-navy));
+      border: 1px solid rgba(212, 175, 55, 0.75);
+      padding: 0.38rem 0.9rem;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
       text-decoration: none;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .nav-holiday:hover {
       transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
     }
 
     /* Hero Section */
@@ -206,9 +207,9 @@
       padding: 4.25rem 2.25rem;
       border-radius: 1.5rem;
       overflow: hidden;
-      border: 2px solid rgba(234, 179, 8, 0.55);
-      box-shadow: 0 26px 60px rgba(24, 18, 14, 0.24);
-      background-color: #16120f;
+      border: 2px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 26px 60px rgba(15, 23, 42, 0.26);
+      background-color: #0b1120;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -223,41 +224,41 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      filter: contrast(1.06) saturate(1.1) brightness(1.02);
+      filter: contrast(1.06) saturate(1.08) brightness(0.98);
       z-index: 0;
       pointer-events: none;
     }
 
-    /* Light edge scrim so the center of the photo stays clear and vivid */
+    /* Subtle dark navy edge scrim */
     .hero-scrim {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 48%, rgba(16, 12, 9, 0.06) 0%, rgba(16, 12, 9, 0.42) 100%),
+        radial-gradient(circle at 50% 48%, rgba(11, 17, 32, 0.08) 0%, rgba(11, 17, 32, 0.48) 100%),
         linear-gradient(
           180deg,
-          rgba(16, 12, 9, 0.14) 0%,
-          rgba(16, 12, 9, 0.18) 52%,
-          rgba(16, 12, 9, 0.48) 100%
+          rgba(11, 17, 32, 0.16) 0%,
+          rgba(11, 17, 32, 0.22) 52%,
+          rgba(11, 17, 32, 0.56) 100%
         );
       z-index: 1;
       pointer-events: none;
     }
 
-    /* Subtle corner holiday garlands inside hero */
+    /* Top Gold & Midnight Accent Bar inside Hero */
     .hero-garland {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 10px;
+      height: 8px;
       background: repeating-linear-gradient(
         90deg,
-        var(--accent-pine) 0 18px,
-        var(--accent-crimson) 18px 26px,
-        var(--accent-gold) 26px 32px
+        var(--accent-gold) 0 24px,
+        var(--accent-midnight) 24px 36px,
+        #fef9c3 36px 44px
       );
-      opacity: 0.9;
+      opacity: 0.92;
       z-index: 2;
       pointer-events: none;
     }
@@ -275,12 +276,12 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #fef08a;
-      background: rgba(20, 83, 45, 0.72);
+      color: var(--accent-champagne);
+      background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      padding: 0.38rem 0.95rem;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      padding: 0.38rem 1rem;
       border-radius: 999px;
       margin-bottom: 1rem;
     }
@@ -292,38 +293,38 @@
       letter-spacing: -0.02em;
       line-height: 1.12;
       color: #ffffff;
-      text-shadow: 0 4px 26px rgba(0, 0, 0, 0.78);
+      text-shadow: 0 4px 26px rgba(0, 0, 0, 0.8);
       margin-bottom: 1.15rem;
       max-width: 44rem;
     }
 
     .hero p {
-      color: rgba(255, 250, 244, 0.98);
+      color: rgba(255, 252, 240, 0.98);
       font-size: 1.08rem;
       font-weight: 500;
       text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
-      max-width: 37rem;
+      max-width: 38rem;
       margin: 0 auto 2rem;
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      background: linear-gradient(135deg, var(--accent-crimson), #881337);
-      color: #ffffff;
-      font-weight: 600;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+      color: var(--accent-midnight);
+      font-weight: 700;
       font-size: 0.94rem;
-      padding: 0.85rem 1.85rem;
+      padding: 0.85rem 1.9rem;
       border-radius: 0.6rem;
       text-decoration: none;
-      border: 1px solid rgba(250, 204, 21, 0.65);
+      border: 1px solid rgba(254, 240, 138, 0.85);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
-      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, #dc2626, var(--accent-crimson));
+      filter: brightness(1.06);
       transform: translateY(-2px);
       box-shadow: 0 16px 34px rgba(0, 0, 0, 0.52);
     }
@@ -368,22 +369,23 @@
       position: relative;
       background-color: var(--bg-card);
       border: 1px solid var(--border-sand);
-      border-top: 4px solid var(--accent-pine);
+      border-top: 4px solid var(--accent-midnight);
       border-radius: 0.75rem;
       padding: 1.75rem;
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     }
 
     .pillar-card::after {
-      content: "❄";
+      content: "✦";
       position: absolute;
       top: 0.85rem;
       right: 1rem;
-      color: var(--accent-crimson);
-      font-size: 1rem;
-      opacity: 0.75;
+      color: var(--accent-gold);
+      font-size: 1.05rem;
+      opacity: 0.85;
     }
 
     .pillar-header {
@@ -436,10 +438,9 @@
       border-top: 3px solid transparent;
       border-image: repeating-linear-gradient(
         -45deg,
-        var(--accent-pine) 0 10px,
-        #ffffff 10px 20px,
-        var(--accent-crimson) 20px 30px,
-        #ffffff 30px 40px
+        var(--accent-gold) 0 12px,
+        var(--accent-midnight) 12px 22px,
+        #f8fafc 22px 30px
       ) 1;
       padding: 2rem 0;
       color: var(--text-secondary);
@@ -457,7 +458,7 @@
     .footer-brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
       font-family: var(--font-serif);
       font-size: 0.95rem;
       font-weight: 600;
@@ -466,9 +467,9 @@
 
     .back-btn, .feedback-btn {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(185, 28, 28, 0.35);
-      color: #050000;
+      background: rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.75);
+      color: var(--accent-midnight);
       padding: 0.8rem 2rem;
       font-size: 1rem;
       font-weight: bold;
@@ -481,11 +482,11 @@
     }
 
     .back-btn:hover, .feedback-btn:hover {
-      background-color: var(--accent-crimson);
-      border-color: var(--accent-crimson);
-      color: #ffffff;
+      background-color: var(--accent-midnight);
+      border-color: var(--accent-gold);
+      color: var(--accent-champagne);
       transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(185, 28, 28, 0.35);
+      box-shadow: 0 5px 15px rgba(15, 23, 42, 0.25);
     }
 
     @media (max-width: 768px) {
@@ -506,20 +507,16 @@
 </head>
 <body>
 
-  <!-- Reusable Christmas tree SVG symbol -->
+  <!-- Reusable New Year sparkle SVG symbol -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="xmas-tree" viewBox="0 0 24 30">
-      <polygon points="12,1 13.4,4.2 16.8,4.6 14.2,6.9 14.9,10.2 12,8.5 9.1,10.2 9.8,6.9 7.2,4.6 10.6,4.2" fill="#facc15"/>
-      <polygon points="12,7 4,17 20,17" fill="#16a34a"/>
-      <polygon points="12,12 2.5,24 21.5,24" fill="#15803d"/>
-      <circle cx="9" cy="15" r="1.2" fill="#ef4444"/>
-      <circle cx="15" cy="16" r="1.2" fill="#facc15"/>
-      <circle cx="7.5" cy="21.5" r="1.2" fill="#38bdf8"/>
-      <rect x="10" y="24" width="4" height="5" rx="0.8" fill="#78350f"/>
+    <symbol id="ny-sparkle" viewBox="0 0 24 24">
+      <path d="M12 1.5l2.2 6.8 6.8 2.2-6.8 2.2-2.2 6.8-2.2-6.8-6.8-2.2 6.8-2.2L12 1.5z" fill="#d4af37"/>
+      <circle cx="19" cy="5" r="1.4" fill="#facc15"/>
+      <circle cx="5" cy="18.5" r="1.2" fill="#e2e8f0"/>
     </symbol>
   </svg>
 
-  <!-- Twinkling Christmas Lights -->
+  <!-- Twinkling New Year Champagne Lights -->
   <div class="fairy-lights" aria-hidden="true">
     <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
     <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
@@ -537,8 +534,8 @@
       </a>
       <nav aria-label="Main Navigation" class="nav-group">
         <a href="./ex%20menu/Christams%20Specials.html" class="nav-holiday">
-          <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
-          <span>Christmas Menu</span>
+          <svg class="mini-sparkle" aria-hidden="true"><use href="#ny-sparkle"/></svg>
+          <span>New Year Menu</span>
         </a>
         <a href="about us/about us.html" class="nav-link">About Us</a>
       </nav>
@@ -567,16 +564,16 @@
           />
           <div class="hero-scrim" aria-hidden="true"></div>
           <p class="hero-eyebrow">
-            <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
-            <span>Season&rsquo;s Greetings &bull; Culinary &amp; Event Management</span>
+            <svg class="mini-sparkle" aria-hidden="true"><use href="#ny-sparkle"/></svg>
+            <span>Welcome 2027 &bull; Culinary &amp; Event Management</span>
           </p>
           <h1>Exceptional Food. Seamless Events. Anywhere.</h1>
           <p>
-            Thoughtful event coordination and fresh festive catering tailored for indoor dining rooms, outdoor celebrations, and memorable holiday gatherings.
+            Ring in the New Year with thoughtful event coordination and elevated catering tailored for indoor dining rooms, outdoor celebrations, and unforgettable 2027 gatherings.
           </p>
           <a href="./ex%20menu/Christams%20Specials.html" class="btn-primary">
-            <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
-            <span>Explore Christmas Menu</span>
+            <svg class="mini-sparkle" aria-hidden="true"><use href="#ny-sparkle"/></svg>
+            <span>Explore New Year Menu</span>
           </a>
         </div>
       </div>
@@ -589,10 +586,10 @@
       <div class="container-box">
         <div class="section-heading">
           <h2>
-            <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
+            <svg class="mini-sparkle" aria-hidden="true"><use href="#ny-sparkle"/></svg>
             <span>Indoor &amp; Outdoor Catering</span>
           </h2>
-          <p>Flexible setups and attentive holiday service designed for both formal indoor spaces and open-air occasions.</p>
+          <p>Flexible setups and attentive New Year service designed for both formal indoor spaces and open-air celebrations.</p>
         </div>
 
         <div class="pillars-grid">
@@ -643,10 +640,10 @@
   <footer>
     <div class="container-box footer-inner">
       <div class="footer-brand">
-        <svg class="mini-tree" aria-hidden="true"><use href="#xmas-tree"/></svg>
-        <span>Vinnid Innovations &bull; Merry Christmas</span>
+        <svg class="mini-sparkle" aria-hidden="true"><use href="#ny-sparkle"/></svg>
+        <span>Vinnid Innovations &bull; Happy New Year 2027</span>
       </div>
-      <div>&copy; 2026 Vinnid Innovations. All rights reserved.</div>
+      <div>&copy; 2027 Vinnid Innovations. All rights reserved.</div>
       <a href="../Vinnids-Menu/index.html" class="feedback-btn">Leave Feedback</a>
     </div>
   </footer>
