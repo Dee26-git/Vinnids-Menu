@@ -67,7 +67,7 @@
             inset: 0;
             width: 100%;
             height: 100%;
-            z-index: 1;
+            z-index: 15;
             pointer-events: none;
         }
 
@@ -521,46 +521,16 @@
             resize();
             window.addEventListener('resize', resize);
 
-            function getSideLane(preferSide) {
-                const card = document.querySelector('.menu-container');
-                const rect = card ? card.getBoundingClientRect() : null;
-                const leftEdge = rect ? rect.left : w * 0.2;
-                const rightEdge = rect ? rect.right : w * 0.8;
-                const pad = 24;
-
-                const lanes = [];
-                if (leftEdge > pad * 2) {
-                    lanes.push({ side: 'left', minX: pad, maxX: Math.max(pad + 10, leftEdge - pad) });
-                }
-                if (w - rightEdge > pad * 2) {
-                    lanes.push({ side: 'right', minX: Math.min(w - pad - 10, rightEdge + pad), maxX: w - pad });
-                }
-
-                if (!lanes.length) {
-                    return preferSide === 'right'
-                        ? { side: 'right', minX: Math.max(0, w - 32), maxX: Math.max(4, w - 8) }
-                        : { side: 'left', minX: 8, maxX: 32 };
-                }
-
-                if (preferSide) {
-                    const match = lanes.find((l) => l.side === preferSide);
-                    if (match) return match;
-                }
-                return lanes[Math.floor(Math.random() * lanes.length)];
-            }
-
-            function launchRocket(preferSide, targetY) {
-                const lane = getSideLane(preferSide);
-                const startX = lane.minX + Math.random() * Math.max(1, lane.maxX - lane.minX);
-                const tx = Math.min(lane.maxX, Math.max(lane.minX, startX + (Math.random() - 0.5) * 28));
-                const ty = targetY !== undefined ? targetY : h * (0.14 + Math.random() * 0.56);
+            function launchRocket(targetX, targetY) {
+                const startX = targetX !== undefined ? targetX : w * (0.1 + Math.random() * 0.8);
+                const tx = targetX !== undefined ? targetX : startX + (Math.random() - 0.5) * 80;
+                const ty = targetY !== undefined ? targetY : h * (0.12 + Math.random() * 0.52);
                 const pal = palettes[Math.floor(Math.random() * palettes.length)];
                 rockets.push({
                     x: startX,
                     y: h,
-                    tx,
+                    tx: Math.max(20, Math.min(w - 20, tx)),
                     ty,
-                    lane,
                     vx: (tx - startX) / 26,
                     vy: -Math.max(12, (h - ty) / 26),
                     palette: pal,
@@ -568,46 +538,38 @@
                 });
             }
 
-            function explode(x, y, pal, lane) {
+            function explode(x, y, pal) {
                 const count = 65 + Math.floor(Math.random() * 25);
                 for (let i = 0; i < count; i++) {
                     const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-                    const speed = 1.4 + Math.random() * 3.6;
+                    const speed = 1.6 + Math.random() * 4.4;
                     const color = pal[Math.floor(Math.random() * pal.length)];
                     particles.push({
                         x,
                         y,
                         vx: Math.cos(angle) * speed,
                         vy: Math.sin(angle) * speed,
-                        minX: lane ? Math.max(4, lane.minX - 42) : 0,
-                        maxX: lane ? Math.min(w - 4, lane.maxX + 42) : w,
                         life: 1,
-                        decay: 0.012 + Math.random() * 0.014,
-                        size: 1.5 + Math.random() * 2.3,
+                        decay: 0.013 + Math.random() * 0.014,
+                        size: 1.5 + Math.random() * 2.4,
                         color
                     });
                 }
             }
 
             document.addEventListener('click', (e) => {
-                if (e.target.closest('a, button, .menu-container')) return;
-                const preferSide = e.clientX < w / 2 ? 'left' : 'right';
-                const lane = getSideLane(preferSide);
-                const x = Math.min(lane.maxX, Math.max(lane.minX, e.clientX));
+                if (e.target.closest('a, button')) return;
                 const pal = palettes[Math.floor(Math.random() * palettes.length)];
-                explode(x, e.clientY, pal, lane);
+                explode(e.clientX, e.clientY, pal);
             });
 
-            let nextSide = 'left';
             setInterval(() => {
                 if (document.hidden) return;
-                launchRocket(nextSide);
-                nextSide = nextSide === 'left' ? 'right' : 'left';
+                launchRocket();
             }, 950);
 
             function animate() {
-                ctx.fillStyle = 'rgba(4, 7, 17, 0.22)';
-                ctx.fillRect(0, 0, w, h);
+                ctx.clearRect(0, 0, w, h);
 
                 for (let i = rockets.length - 1; i >= 0; i--) {
                     const r = rockets[i];
@@ -621,14 +583,14 @@
                     ctx.fill();
 
                     if (r.y <= r.ty || r.vy >= 0) {
-                        explode(r.x, r.y, r.palette, r.lane);
+                        explode(r.x, r.y, r.palette);
                         rockets.splice(i, 1);
                     }
                 }
 
                 for (let i = particles.length - 1; i >= 0; i--) {
                     const p = particles[i];
-                    p.x = Math.min(p.maxX, Math.max(p.minX, p.x + p.vx));
+                    p.x += p.vx;
                     p.y += p.vy;
                     p.vy += 0.055;
                     p.vx *= 0.982;
@@ -650,12 +612,12 @@
                 requestAnimationFrame(animate);
             }
 
-            launchRocket('left', h * 0.26);
-            launchRocket('right', h * 0.24);
+            launchRocket(w * 0.25, h * 0.26);
+            launchRocket(w * 0.5, h * 0.18);
+            launchRocket(w * 0.75, h * 0.24);
             animate();
         })();
     </script>
 
 </body>
 </html>
-
